@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Name=Equipment Accounting
+Name[ru]=Учет оргтехники
+Comment=Equipment and IT Asset Management System
+Comment[ru]=Система учета оргтехники и IT оборудования
+Exec=/usr/local/bin/EquipmentAccounting
+Icon=equipment-accounting
+Terminal=false
+Type=Application
+Categories=Office;Utility;
+Keywords=inventory;equipment;it;asset;
+MimeType=
+StartupNotify=true
+X-GNOME-UsesNotifications=true

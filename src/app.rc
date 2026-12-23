@@ -1,0 +1,4 @@
+// Ресурсы Windows: иконка исполняемого файла.
+// Подключается в .pro через win32: RC_FILE = $$PWD/app.rc
+// Файл app.ico сгенерирован из icon.png (256x256, размеры 16..256).
+IDI_ICON1 ICON "app.ico"
