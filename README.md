@@ -1,130 +1,187 @@
-**База Компьютеров Организации 2 (далее БКО-2) программа для учёта оргтехники на предприятиях и в организациях.**
+<div align="center">
 
-*вторая бета версия (2.0.0.b.2).*
+# 🖥️ База Компьютеров Организации 2 (БКО-2)
 
-Позволяет учитывать:
+**Кроссплатформенная система учёта оргтехники, заявок, картриджей и кабельных соединений для предприятий и организаций.**
 
-\- компьютеры;
+[![Version](https://shields.io)](#)
+[![Status](https://shields.io)](#)
+[![License](https://shields.io)](LICENSE)
+[![C++](https://shields.io)](#)
+[![Qt](https://shields.io)](#)
+[![Platform](https://shields.io)](#)
 
-\- принтеры;
+[О проекте](#-о-проекте) • [Возможности](#-что-работает-на-данный-момент) • [Требования и ОС](#-системные-требования-и-совместимость) • [Обзор модулей](#-работа-с-программой) • [Миграция](#-миграция-с-бко-для-windows) • [FAQ](#-частые-вопросы-faq)
 
-\- мфу;
+</div>
 
-\- копировальные аппараты;
+---
 
-\- сканеры;
+## 📖 О проекте
 
-\- мониторы;
+**БКО-2** — вторая бета-версия (`2.0.0.b.2`) программы для комплексной инвентаризации и сопровождения IT-инфраструктуры на предприятиях.
 
-\- источники бесперебойного питания;
+### Учитываемые категории оборудования:
+* 💻 Компьютеры и АРМ
+* 🖨️ Принтеры, МФУ и копировальные аппараты
+* 📠 Сканеры и мониторы
+* 🔋 Источники бесперебойного питания (ИБП)
+* 🌐 Сетевые устройства
+* 🧩 **Любые другие типы оборудования** — настраиваются пользователем через встроенные справочники
 
-\- сетевые устройства;
+### Основные модули:
+1. **Учёт оргтехники** — ведение парка устройств и их состава.
+2. **Учёт заявок и ремонтов** — фиксация обращений и обслуживания.
+3. **Склад и учёт картриджей** — объединённый модуль с историей выдачи и возврата.
+4. **Кабельный журнал** — структура подключений и СКС.
+5. **Отчёты** — формирование и вывод печатных форм.
 
-\- любые другие устройства создаются через справочник.
+---
 
-Минимальные системные требования:
+## ✅ Что работает на данный момент
 
-\- операционная система на базе ядра Linux с установленным QT версии не ниже 6.8.2 или Windows 10-11;
+* 📥 **Импорт и обновление из AIDA64 (Everest)** — поддерживается загрузка отчётов; для Linux в комплекте предусмотрен Python-скрипт, собирающий данные о железе в совместимом формате.
+* 🔄 **Миграция данных из классической БКО** — загрузка через дамп базы данных (работает в базовом режиме, возможны шероховатости).
+* 🗂️ **Интерактивное дерево техники** — удобное перемещение оборудования между подразделениями/кабинетами с помощью **Drag & Drop**.
+* 🔌 **Управление периферией АРМ** — быстрое отделение периферийных устройств от рабочего места и их обратное присоединение.
+* 📦 **Складской учёт с привязкой к технике** — выдача расходников/картриджей со склада напрямую в конкретное устройство и возврат обратно с сохранением полной истории.
+* 🛠️ **Учёт заявок и справочники** — полноценная работа с заявками на ремонт и гибкая настройка справочников.
+* 🖨️ **Печатные формы** — генерация отчётной документации.
 
-Модули программы:
+---
 
-\- учёт оргтехники;
+## ⚙️ Системные требования и совместимость
 
-\- учёт заявок (ремонтов);
+### Минимальные требования
+* **Linux** с установленным **Qt версии не ниже 6.8.2**
+* **Windows 10 / 11**
 
-\- учёт картриджей (объединен с модулем склад);
+### Тестируемые платформы
 
-\- кабельный журнал;
+| Операционная система | Статус тестирования |
+| :--- | :---: |
+| **Ред ОС 8** | ✅ Протестировано |
+| **Ubuntu 26.04** | ✅ Протестировано |
+| **Debian 14** | ✅ Протестировано |
+| **MS Windows 10–11** | ✅ Протестировано |
 
-\- отчёты.
+---
 
-#  Работа с программой
+## 🖥️ Работа с программой
 
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/login.png)   
+### Авторизация и базы данных
+* **Поддерживаемые СУБД:** `SQLite` (из коробки) и `MySQL` (экспериментальная поддержка). В будущем планируется добавление `PostgreSQL`.
+* **Первый запуск:** база данных создаётся автоматически и наполняется тестовыми записями для ознакомления.
+* **Безопасность:** пароль от базы данных надёжно сохраняется в системном хранилище секретов (Keyring / Credential Manager).
 
-СУБД пока только две, sqlite и эксперементальная поддержка MySQL. возможно впоследствии будет и PostgreSQL.  
-База данных при первом входе создаётся автоматически, заполняется тестовыми данными.
-Пароль базы данных хранится в системном хранилище секретов.
-	 	  
-	 	
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/login.png" alt="Окно входа в БКО-2" width="600">
+</div>
 
-## **Модуль Учёт оргтехники**
+---
 
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet.png)   
+### 📦 Модуль «Учёт оргтехники»
 
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet2.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet3.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet4.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet5.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet6.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet7.png)  
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/screen_cr.png) 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet.png" alt="Учёт оргтехники 1" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet2.png" alt="Учёт оргтехники 2" width="49%">
+  <br>
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet3.png" alt="Учёт оргтехники 3" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet4.png" alt="Учёт оргтехники 4" width="49%">
+  <br>
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet5.png" alt="Учёт оргтехники 5" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet6.png" alt="Учёт оргтехники 6" width="49%">
+  <br>
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet7.png" alt="Учёт оргтехники 7" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/screen_cr.png" alt="Карточка устройства" width="49%">
+</div>
 
-## Справочники
+---
 
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sprav1.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sprav2.png)   
+### 📚 Справочники
 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sprav1.png" alt="Справочники 1" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sprav2.png" alt="Справочники 2" width="49%">
+</div>
 
-## **Кабельный журнал**
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/network.png)   
+---
 
+### 🔌 Кабельный журнал
 
-## **Учёт заявок и ремонтов**
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/service.png)   
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/network.png" alt="Кабельный журнал" width="80%">
+</div>
 
-## **Настройки**
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/settings1.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/user_add.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/user_add2.png)   
+---
 
-## **Отчёты**
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/reports.png)   
+### 🛠️ Учёт заявок и ремонтов
 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/service.png" alt="Учёт заявок и ремонтов" width="80%">
+</div>
 
-# Миграция с БКО для Windows
+---
 
-Перенос данных возможен:
+### ⚙️ Настройки и управление пользователями
 
-1. Дамп MySQL   
-2. mdbtools  
-   
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/settings1.png" alt="Настройки" width="80%">
+  <br>
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/user_add.png" alt="Добавление пользователя 1" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/user_add2.png" alt="Добавление пользователя 2" width="49%">
+</div>
 
-**Скрипт для создания дампа базы mdb**  
+---
 
-*for t in \$(mdb-tables \-1 basekomp.mdb); do*  
-  *echo "-- Table: \$t" \>\> data.sql*  
-  *mdb-export \-I mysql basekomp.mdb "\$t" \>\> data.sql*  
-*done*
+### 📊 Отчёты
 
-*cat schema.sql data.sql \> full\_database.sql*
+<div align="center">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/reports.png" alt="Модуль отчётов" width="80%">
+</div>
 
-## Что работает на данный момент
+---
 
-1. Загрузка данных из AIDA64 (Everest), для Linux имеется скрипт на python собирающий данные в формате AIDA64;  
-2. Обновление данных из AIDA64;  
-3. Загрузка данных из БКО (через дамп), не всегда удачно, но работает;  
-4. Учёт оргтехники;  
-5. Учёт заявок;  
-6. Склад (с учётом картриджей), при этом выдача со склада может быть сразу в технику, и соответственно возврат с техники на склад, ведется история выдачи;  
-7. Отделение периферийных устройств от АРМ, присоединение обратно;  
-8. Справочники;  
-9. Перемещение техники в дереве (Drag\&Drop);  
-10. Печатные формы;
+## 🔄 Миграция с БКО для Windows
 
-## Вопросы:
+Перенос данных из старой версии возможен двумя способами:
+1. Через готовый **дамп MySQL**.
+2. С помощью утилиты **mdbtools** (конвертация из MS Access `.mdb`).
 
-* Будет ли дописана программа? Не знаю. Если хватит сил и терпения…  
-* На чём пишется? На С++ в среде QT Creator.   
-* Почему QT? Я не любитель GTK, мне нравится QT.  
-* Почему нет исходного кода? Есть, в папке src.
+### Скрипт экспорта базы `.mdb` в SQL-дамп
+```bash
+for t in \$(mdb-tables -1 basekomp.mdb); do
+  echo "-- Table: \$t" >> data.sql
+  mdb-export -I mysql basekomp.mdb "\$t" >> data.sql
+done
 
-Тестирование проводится в дистрибутивах:
+cat schema.sql data.sql > full_database.sql
+```
 
-1. RedOS 8  
-2. Ubuntu 26.04  
-3. Debian 14  
-4. MS Windows 10-11
+---
 
-Лицензия программы остаётся прежней GNU GPL v2.  
+## ❓ Частые вопросы (FAQ)
 
+<details>
+<summary><b>Будет ли дописана программа?</b></summary>
+<br>
+Не знаю. Если хватит сил и терпения…
+</details>
+
+<details>
+<summary><b>На чём пишется проект и почему выбран Qt?</b></summary>
+<br>
+Программа пишется на <b>C++</b> в среде <b>Qt Creator</b>. Выбор сделан в пользу Qt, так как мне нравится этот фреймворк (в отличие от GTK).
+</details>
+
+<details>
+<summary><b>Где находится исходный код?</b></summary>
+<br>
+Исходные коды доступны прямо в репозитории, в директории <a href="src"><code>src/</code></a>.
+</details>
+
+---
+
+## 📄 Лицензия
+
+Проект распространяется под лицензией **GNU GPL v2**. Подробности приведены в файле [LICENSE](LICENSE).
