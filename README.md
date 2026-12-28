@@ -4,12 +4,12 @@
 
 **Кроссплатформенная система учёта оргтехники, заявок, картриджей и кабельных соединений для предприятий и организаций.**
 
-![Version](https://shields.io)
-![Status](https://shields.io)
-[![License](https://shields.io)](LICENSE)
-![C++](https://shields.io)
-![Qt](https://shields.io)
-![Platform](https://shields.io)
+![Version](https://img.shields.io/badge/version-2.0.0.b.2-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-beta-yellow?style=flat-square)
+[![License](https://img.shields.io/badge/license-GNU%20GPL%20v2-blue?style=flat-square)](LICENSE)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Qt](https://img.shields.io/badge/Qt-%3E%3D%206.8.2-41CD52?style=flat-square&logo=qt&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey?style=flat-square)
 
 [О проекте](#-о-проекте) • [Возможности](#-что-работает-на-данный-момент) • [Требования и ОС](#-системные-требования-и-совместимость) • [Обзор модулей](#-работа-с-программой) • [Миграция](#-миграция-с-бко-для-windows) • [FAQ](#-частые-вопросы-faq)
 
