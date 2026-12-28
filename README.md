@@ -95,7 +95,7 @@
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sprav1.png" alt="Справочники 1" width="49%">
-  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sprav2.png" alt="Справочники 2" width="49%">
+  <img src="https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/sparav2.png" alt="Справочники 2" width="49%">
 </div>
 
 ---
