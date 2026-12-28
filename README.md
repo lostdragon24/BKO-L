@@ -57,7 +57,8 @@
 ![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet4.png)   
 ![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet5.png)   
 ![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet6.png)   
-![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet7.png)   
+![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/uchet7.png)  
+![](https://raw.githubusercontent.com/lostdragon24/BKO-L/refs/heads/main/DOC/screen_cr.png) 
 
 ## Справочники
 
